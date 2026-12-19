@@ -14,7 +14,9 @@ I used these small timing differences to build a typing rhythm profile and compa
 
 ## Video Demonstration
 
-[Watch the demo video](./asset/demo.mp4)
+## Video Demonstration
+
+[Watch the demo video](https://jahnvibist-bit.github.io/script-war-prac/problem-1/asset/demo.mp4)
 
 The recording walks through enrollment, live cadence comparison, tolerance adjustment and successful and unsuccessful authentication attempts.
 
