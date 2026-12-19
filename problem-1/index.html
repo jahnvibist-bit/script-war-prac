@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CadenceLock</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h2>CadenceLock</h2>
+            <span id="mode">Enrollment</span>
+        </header>
+
+        <div class="card">
+
+            <div class="duck-area">
+
+                <span class="star star1">✦</span>
+                <span class="star star2">✧</span>
+                <span class="star star3">✦</span>
+
+                <!-- our little duck -->
+                <div class="duck" id="duck">
+
+                    <div class="hair"></div>
+
+                    <div class="duck-head">
+
+                        <div class="eye left-eye"></div>
+                        <div class="eye right-eye"></div>
+
+                        <div class="cheek left-cheek"></div>
+                        <div class="cheek right-cheek"></div>
+
+                        <div class="beak"></div>
+
+                        <div class="tear"></div>
+
+                    </div>
+
+                    <div class="duck-body">
+                        <div class="wing"></div>
+                    </div>
+
+                </div>
+
+                <div class="water"></div>
+
+            </div>
+
+            <h1 id="heading">Let's learn your rhythm!</h1>
+
+            <p id="description">
+                Type the same passphrase three times at your
+                natural pace so I can learn your rhythm!
+            </p>
+
+            <div class="progress" id="progress">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <form id="lockForm">
+
+                <label for="passphrase">Passphrase</label>
+
+                <input
+                    type="password"
+                    id="passphrase"
+                    placeholder="Type your passphrase..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <p id="message" role="status"></p>
+
+                <div class="chart-heading">
+
+                    <div class="info-heading">
+
+    <h3>Live cadence</h3>
+
+    <div class="info-wrapper">
+
+        <button type="button" class="info-icon"
+            aria-label="About live cadence"
+            aria-describedby="cadenceInfo">
+            i
+        </button>
+
+        <div class="tooltip" id="cadenceInfo" role="tooltip">
+
+            <strong>What's cadence?</strong>
+
+            <p>
+                It's the time between your keystrokes.
+                Yellow shows your learned rhythm and
+                green shows how you're typing right now.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+                    <div class="legend">
+                        <span>
+                            <i class="yellow"></i> Expected
+                        </span>
+
+                        <span>
+                            <i class="green"></i> Actual
+                        </span>
+                    </div>
+
+                </div>
+
+                <div id="cadence"></div>
+
+                <div id="toleranceBox" hidden>
+
+                    <div class="slider-heading">
+
+                        <div class="info-heading">
+
+    <label for="tolerance">
+        Tolerance
+    </label>
+
+    <div class="info-wrapper">
+
+        <button type="button" class="info-icon"
+            aria-label="About tolerance"
+            aria-describedby="toleranceInfo">
+            i
+        </button>
+
+        <div class="tooltip" id="toleranceInfo" role="tooltip">
+
+            <strong>What's tolerance?</strong>
+
+            <p>
+                How much your timing can differ from
+                your saved rhythm on average.
+            </p>
+
+            <p>
+                Lower means a stricter match.
+                Higher gives you more room for variation.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+                        <span id="toleranceValue">
+                            100 ms
+                        </span>
+
+                    </div>
+
+                    <input
+                        type="range"
+                        id="tolerance"
+                        min="20"
+                        max="300"
+                        value="100"
+                        step="5"
+                    >
+                    <div class="slider-labels">
+                    <span>Strict</span>
+                    <span>Forgiving</span>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Save attempt 1 of 3
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
