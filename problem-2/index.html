@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>PixelReplay — Strawberry Milk Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="studio">
+
+        <!-- title bar -->
+
+        <header class="title-bar">
+
+            <div class="brand">
+
+                <svg class="strawberry"
+                    viewBox="0 0 16 16"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true">
+
+                    <path fill="#50343f"
+                        d="M6 0h3v2h2V1h3v3h-2v1h2v2h1v4h-2v2h-2v2H9v1H6v-1H4v-2H2v-2H1V6h2V4h1V3H2V1h4z"/>
+
+                    <path fill="#80bc70"
+                        d="M7 1h1v3h2V3h2V2h1v1h-2v2H9v1H7V5H5V3H3V2h2v1h2z"/>
+
+                    <path fill="#ff779b"
+                        d="M4 5h2v1h1v1h2V6h2V5h1v1h1v1h1v3h-2v2h-2v2H9v1H6v-1H5v-2H3v-2H2V7h2z"/>
+
+                    <path fill="#ed527c"
+                        d="M13 7h1v3h-2v2h-2v2H9v1H6v-1h2v-1h2v-2h2V9h1z"/>
+
+                    <path fill="#fff4b8"
+                        d="M4 7h1v1H4zM10 7h1v1h-1zM7 9h1v1H7zM5 11h1v1H5zM10 10h1v1h-1zM8 12h1v1H8z"/>
+
+                </svg>
+
+                <h1>PixelReplay</h1>
+
+                <span class="brand-divider"></span>
+
+                <p>Strawberry Milk Studio</p>
+
+            </div>
+
+            <div class="window-buttons" aria-hidden="true">
+
+                <span>−</span>
+                <span>□</span>
+                <span>×</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- horizontal toolbar -->
+
+        <div class="toolbar">
+
+            <!-- drawing tools -->
+
+            <div class="tool-group">
+
+                <button
+                    type="button"
+                    class="tool active"
+                    data-tool="pencil"
+                    aria-pressed="true"
+                    title="Draw pixels">
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M3 16L15 4L20 9L8 21H3Z"
+                            fill="#ffd568"/>
+
+                        <path
+                            d="M15 4L17 2L22 7L20 9Z"
+                            fill="#ff93ad"/>
+
+                        <path
+                            d="M3 16L8 21H3Z"
+                            fill="#fff0d6"/>
+
+                        <path d="M6 18L17 7"/>
+
+                    </svg>
+
+                    <span>Pencil</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="tool"
+                    data-tool="eraser"
+                    aria-pressed="false"
+                    title="Erase pixels">
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M3 14L13 4L21 12L13 20H9Z"
+                            fill="#ffb4c8"/>
+
+                        <path
+                            d="M3 14L7 10L15 18L13 20H9Z"
+                            fill="#fffaf3"/>
+
+                        <path d="M12 20H22"/>
+
+                    </svg>
+
+                    <span>Eraser</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="tool"
+                    data-tool="bucket"
+                    aria-pressed="false"
+                    title="Fill connected pixels">
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M3 12L11 4L19 12L11 20Z"
+                            fill="#fff5dc"/>
+
+                        <path
+                            d="M3 12H19L11 20Z"
+                            fill="#ff9eb8"/>
+
+                        <path d="M6 2L13 9"/>
+
+                        <path
+                            d="M20 14Q16 20 20 22Q24 20 20 14Z"
+                            fill="#ff789e"/>
+
+                    </svg>
+
+                    <span>Fill</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- history controls -->
+
+            <div class="tool-group">
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="undoBtn"
+                    title="Undo (Ctrl + Z)"
+                    disabled>
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M8 5L3 10L8 15"/>
+
+                        <path
+                            d="M3 10H14C23 10 23 20 15 20"/>
+
+                    </svg>
+
+                    <span>Undo</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="redoBtn"
+                    title="Redo (Ctrl + Y)"
+                    disabled>
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M16 5L21 10L16 15"/>
+
+                        <path
+                            d="M21 10H10C1 10 1 20 9 20"/>
+
+                    </svg>
+
+                    <span>Redo</span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="action-btn"
+                    id="clearBtn"
+                    title="Clear the drawing board">
+
+                    <svg viewBox="0 0 24 24"
+                        aria-hidden="true">
+
+                        <path
+                            d="M5 7L7 21H17L19 7Z"
+                            fill="#ffcad5"/>
+
+                        <path d="M3 7H21"/>
+
+                        <path d="M9 7V3H15V7"/>
+
+                        <path d="M10 11V17M14 11V17"/>
+
+                    </svg>
+
+                    <span>Clear</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- colour palette -->
+
+            <div class="colour-section">
+
+                <div
+                    id="palette"
+                    role="group"
+                    aria-label="Colour palette">
+                </div>
+
+                <label
+                    class="custom-colour"
+                    title="Choose a custom colour">
+
+                    <span class="picker-wrapper">
+
+                        <span id="colourPreview"></span>
+
+                        <input
+                            type="color"
+                            id="colourPicker"
+                            value="#ff87a8"
+                            aria-label="Custom colour">
+
+                        <svg viewBox="0 0 24 24"
+                            aria-hidden="true">
+
+                            <path
+                                d="M5 15L15 5L19 9L9 19H5Z"
+                                fill="#ffe4ef"/>
+
+                            <path
+                                d="M14 5L17 2Q19 0 21 3Q23 5 21 7L19 9Z"
+                                fill="#ff8aac"/>
+
+                            <path d="M5 19L2 22"/>
+
+                        </svg>
+
+                    </span>
+
+                    <span>Custom</span>
+
+                    <span id="colourCode"
+                        class="visually-hidden">
+                        #FF87A8
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- time lapse controls -->
+
+            <div class="replay-section">
+
+                <div class="speed-options"
+                    role="group"
+                    aria-label="Replay speed">
+
+                    <button
+                        type="button"
+                        class="speed active"
+                        data-speed="1"
+                        aria-pressed="true">
+
+                        1x
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="speed"
+                        data-speed="2"
+                        aria-pressed="false">
+
+                        2x
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="speed"
+                        data-speed="4"
+                        aria-pressed="false">
+
+                        4x
+
+                    </button>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="replayBtn"
+                    disabled>
+
+                    ▶ Replay
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- drawing workspace -->
+
+        <section class="drawing-area">
+
+            <!-- decorative pixel hearts -->
+
+            <svg
+                class="decoration heart heart-left"
+                viewBox="0 0 11 10"
+                shape-rendering="crispEdges"
+                aria-hidden="true">
+
+                <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M1 0H4V1H7V0H10V1H11V5H10V6H9V7H8V8H7V9H6V10H5V9H4V8H3V7H2V6H1V5H0V1H1Z
+                    M2 1H4V2H5V3H6V2H7V1H9V2H10V4H9V5H8V6H7V7H6V8H5V7H4V6H3V5H2V4H1V2H2Z"/>
+
+            </svg>
+
+
+            <svg
+                class="decoration heart heart-right"
+                viewBox="0 0 11 10"
+                shape-rendering="crispEdges"
+                aria-hidden="true">
+
+                <path
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    d="M1 0H4V1H7V0H10V1H11V5H10V6H9V7H8V8H7V9H6V10H5V9H4V8H3V7H2V6H1V5H0V1H1Z
+                    M2 1H4V2H5V3H6V2H7V1H9V2H10V4H9V5H8V6H7V7H6V8H5V7H4V6H3V5H2V4H1V2H2Z"/>
+
+            </svg>
+
+
+            <span class="decoration sparkle sparkle-left"
+                aria-hidden="true"></span>
+
+            <span class="decoration sparkle sparkle-right"
+                aria-hidden="true"></span>
+
+
+            <!-- 16 x 16 board -->
+
+            <div class="board-frame">
+
+                <div
+                    id="grid"
+                    role="group"
+                    aria-label="16 by 16 pixel drawing board">
+                </div>
+
+            </div>
+
+            <div
+                class="replay-track"
+                id="replayTrack"
+                hidden>
+
+                <div id="replayProgress"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- bottom status bar -->
+
+        <footer>
+
+            <span id="saveStatus">
+                Saved locally
+            </span>
+
+            <div class="footer-centre">
+
+                <span>16 × 16</span>
+
+                <span
+                    id="status"
+                    role="status"
+                    aria-live="polite">
+
+                    Ready to draw!
+
+                </span>
+
+            </div>
+
+            <span id="strokeCount">
+                0 strokes
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
