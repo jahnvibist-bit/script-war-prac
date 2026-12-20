@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogStream 50K | Night Shift</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="terminal">
+
+    <header class="topbar">
+        <div class="brand">
+
+            <div class="mascots">
+
+                <div id="catBox" tabindex="0"
+                    data-tip="I'm awake! Monitoring live logs."
+                    aria-label="Stream activity">
+
+                    <svg id="cat" viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill="#77718e"
+                            d="M2 1h2v1h2v2h4V2h2V1h2v12h-2v2H4v-2H2z"/>
+                        <path fill="#161524"
+                            d="M3 2h1v1h1v2h6V3h1V2h1v10h-2v2H5v-2H3z"/>
+                        <path fill="#f4a2bc"
+                            d="M4 3h1v2H4zm7 0h1v2h-1z"/>
+
+                        <g class="awake">
+                            <path fill="#83edbb"
+                                d="M4 7h3v3H4zm5 0h3v3H9z"/>
+                            <path fill="#171526"
+                                d="M5 7h1v2H5zm5 0h1v2h-1z"/>
+                        </g>
+
+                        <path class="sleeping" fill="#c5a7ff"
+                            d="M4 9h3v1H4zm5 0h3v1H9z"/>
+
+                        <path fill="#ef9dbd" d="M7 10h2v1H7z"/>
+                    </svg>
+
+                    <span id="zzz" hidden>Zzz</span>
+                </div>
+
+                <button id="owlButton"
+                    data-tip="Need help? Click me for a quick guide!"
+                    aria-label="Open Night Shift guide"
+                    aria-haspopup="dialog">
+
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path fill="#ad744c"
+                            d="M2 2h2v2h8V2h2v11h-2v2H4v-2H2z"/>
+                        <path fill="#deb47e"
+                            d="M3 5h10v7H3zM5 12h6v2H5z"/>
+                        <path fill="#fff1c8"
+                            d="M3 6h4v4H3zm6 0h4v4H9z"/>
+                        <path fill="#211d2d"
+                            d="M4 7h2v2H4zm6 0h2v2h-2z"/>
+                        <path fill="#ffbc55" d="M7 10h2v2H7z"/>
+                        <path fill="#e4a75d"
+                            d="M4 14h3v2H4zm5 0h3v2H9z"/>
+                    </svg>
+
+                    <span class="help-badge">?</span>
+                </button>
+
+            </div>
+
+            <h1>LogStream 50K</h1>
+            <span class="subtitle">Night Shift</span>
+        </div>
+
+        <div class="stream-controls">
+
+            <span id="streamStatus" class="live">
+                <span class="dot"></span>
+                <span id="statusText">LIVE</span>
+            </span>
+
+            <span id="rate">25 logs/s</span>
+
+            <button id="pauseBtn" class="primary">
+                Pause stream
+            </button>
+
+            <button id="resetBtn"
+                data-tip="Clear search and filters, then return to the latest logs.">
+                ↻ Reset view
+            </button>
+
+        </div>
+    </header>
+
+    <section class="stats" aria-label="Live statistics">
+
+        <div class="stat">
+            <span>Total logs</span>
+            <strong id="totalCount">0</strong>
+
+            <button class="info"
+                aria-label="About total logs"
+                data-tip="All logs received since the page opened, including the initial 50,000 logs.">i</button>
+        </div>
+
+        <div class="stat">
+            <span>Filtered</span>
+            <strong id="filteredCount">0</strong>
+
+            <button class="info"
+                aria-label="About filtered logs"
+                data-tip="The number of logs matching your selected severity level.">i</button>
+        </div>
+
+        <div class="stat">
+            <span>DOM rows</span>
+            <strong><span id="domCount">0</span> / 60</strong>
+
+            <button class="info"
+                aria-label="About DOM rows"
+                data-tip="Only visible rows and a few nearby rows are rendered. This keeps the page fast even with thousands of logs.">i</button>
+        </div>
+
+        <div class="stat graph-stat">
+            <span>Errors / sec</span>
+            <strong id="errorCount">0</strong>
+
+            <canvas id="sparkline" width="160" height="32"
+                aria-label="Error rate over the last 60 seconds"></canvas>
+
+            <button class="info"
+                aria-label="About error rate"
+                data-tip="The graph shows how many errors occurred each second over the last minute.">i</button>
+        </div>
+
+    </section>
+
+    <section class="toolbar" aria-label="Log controls">
+
+        <div class="filters" id="filters" role="group"
+            aria-label="Filter by level">
+
+            <span class="label">Level</span>
+
+            <button class="filter active" data-level="ALL"
+                data-tip="Show logs from every severity level."
+                aria-pressed="true">All</button>
+
+            <button class="filter info-level" data-level="INFO"
+                data-tip="Normal activity, such as successful requests."
+                aria-pressed="false">INFO</button>
+
+            <button class="filter warn-level" data-level="WARN"
+                data-tip="Something might need your attention."
+                aria-pressed="false">WARN</button>
+
+            <button class="filter error-level" data-level="ERROR"
+                data-tip="Something went wrong, such as a failed login."
+                aria-pressed="false">ERROR</button>
+
+            <button class="filter debug-level" data-level="DEBUG"
+                data-tip="Extra technical details for troubleshooting."
+                aria-pressed="false">DEBUG</button>
+
+        </div>
+
+        <div class="search-controls">
+
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"></circle>
+                    <path d="M15 15L21 21"></path>
+                </svg>
+
+                <input id="search" type="text"
+                    placeholder="Search logs, e.g. cache"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="Search logs">
+
+                <button id="clearSearch"
+                    aria-label="Clear search" hidden>×</button>
+            </div>
+
+            <span id="matchCount" hidden></span>
+
+            <button id="prevBtn" disabled>← Previous</button>
+            <button id="nextBtn" disabled>Next →</button>
+
+        </div>
+
+    </section>
+
+    <aside id="hintBar" class="hint">
+        <span aria-hidden="true">🦉</span>
+        <strong>Owl's Tip</strong>
+        <span id="hintText">
+            Try ERROR to find failed requests, or search for a word like cache.
+        </span>
+        <button id="closeHint" aria-label="Dismiss tip">×</button>
+    </aside>
+
+    <section class="log-panel" aria-label="Server logs">
+
+        <div class="table-head">
+            <span>TIME</span>
+            <span>LEVEL</span>
+            <span>SERVICE</span>
+            <span>MESSAGE</span>
+        </div>
+
+        <div class="viewport-wrap">
+
+            <div id="viewport" tabindex="0"
+                aria-label="Scrollable log entries">
+
+                <div id="spacer">
+                    <div id="rows"></div>
+                </div>
+
+            </div>
+
+            <div id="emptyState" hidden>
+                No logs found for this level.
+            </div>
+
+            <button id="jumpBtn" class="primary" hidden>
+                ↓ Jump to Latest
+            </button>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <span id="scrollStatus">Following latest logs</span>
+        <span>Enter → Next match · Shift + Enter → Previous</span>
+    </footer>
+
+</main>
+
+<dialog id="guide" aria-labelledby="guideTitle">
+
+    <div class="guide-header">
+        <h2 id="guideTitle">🦉 Night Shift Guide</h2>
+        <button id="closeGuide" aria-label="Close guide">×</button>
+    </div>
+
+    <p class="guide-intro">
+        New to server logs? Here's a quick way to get started.
+    </p>
+
+    <div class="guide-section">
+        <h3>01 · What are logs?</h3>
+        <p>
+            Logs are records of things happening inside an application.
+            This dashboard uses simulated server activity to help you
+            explore them.
+        </p>
+    </div>
+
+    <div class="guide-section">
+        <h3>02 · Understanding levels</h3>
+        <p><b class="INFO">INFO</b> — Normal activity.</p>
+        <p><b class="WARN">WARN</b> — Something needs attention.</p>
+        <p><b class="ERROR">ERROR</b> — An operation failed.</p>
+        <p><b class="DEBUG">DEBUG</b> — Technical details.</p>
+    </div>
+
+    <div class="guide-section">
+        <h3>03 · Find something</h3>
+        <p>
+            Search for cache, login or timeout. Use Next and Previous
+            to move between matching logs.
+        </p>
+    </div>
+
+    <div class="guide-section">
+        <h3>04 · Why only 60 DOM rows?</h3>
+        <p>
+            The dashboard stores thousands of logs but only renders
+            the rows around your current position. This is called
+            virtualization.
+        </p>
+    </div>
+
+    <div class="guide-section">
+        <h3>05 · Read at your own pace</h3>
+        <p>
+            Scroll up to read older logs while new ones continue arriving.
+            Use Jump to Latest to catch up. Pause stream stops new logs.
+        </p>
+    </div>
+
+    <div class="guide-actions">
+        <button id="showTips">Show owl tips</button>
+        <button id="gotIt" class="primary">Got it!</button>
+    </div>
+
+</dialog>
+
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script src="generator.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
