@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortalTab</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>PortalTab</h1>
+
+        <div class="info">
+            <span id="windowId">ID ----</span>
+
+            <div class="connection" role="status">
+                <span id="dot"></span>
+                <span id="status">Waiting</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="openBtn" type="button">
+                + Open Window
+            </button>
+
+            <button id="resetBtn" type="button">
+                Reset Ball
+            </button>
+        </div>
+    </header>
+
+    <main id="playground">
+        <div class="sky" aria-hidden="true">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+
+        <div class="ground" aria-hidden="true">
+            <div class="grass"></div>
+        </div>
+
+        <canvas id="game" aria-label="Interactive ball physics playground">
+        </canvas>
+
+        <div id="portal" aria-hidden="true"></div>
+
+        <p id="hint" aria-live="polite">
+            Open a second window to connect
+        </p>
+    </main>
+</body>
+</html>

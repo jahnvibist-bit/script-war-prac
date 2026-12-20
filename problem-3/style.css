@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #152750;
+    --yellow: #ffdb57;
+    --cream: #fff6df;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: "Courier New", monospace;
+    background: #60caff;
+    color: white;
+    user-select: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* top bar */
+
+header {
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 20px;
+    background: var(--navy);
+    border-bottom: 3px solid #304a80;
+    z-index: 5;
+}
+
+h1 {
+    color: var(--yellow);
+    font-size: clamp(19px, 3.5vw, 27px);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    text-shadow: 2px 2px #d36b22;
+    white-space: nowrap;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#windowId {
+    color: var(--cream);
+    white-space: nowrap;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+#dot {
+    width: 9px;
+    height: 9px;
+    background: #ffba54;
+    box-shadow: 0 0 6px #ffba54;
+}
+
+#dot.connected {
+    background: #68f496;
+    box-shadow: 0 0 8px #68f496;
+}
+
+#dot.separated {
+    background: #ffcb65;
+    box-shadow: 0 0 6px #ffcb65;
+}
+
+/* buttons */
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    color: var(--navy);
+    border: 2px solid #0b1730;
+    border-radius: 5px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, transform 0.15s;
+}
+
+#resetBtn {
+    background: var(--cream);
+    box-shadow: 0 3px #b5a58b;
+}
+
+#resetBtn:hover {
+    background: var(--yellow);
+}
+
+#openBtn {
+    background: #87efbf;
+    box-shadow: 0 3px #419d86;
+}
+
+#openBtn:hover {
+    background: #adffda;
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #69eaff;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* playground */
+
+#playground {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        #3498f6 0%,
+        #62caff 55%,
+        #b8efff 100%
+    );
+}
+
+.sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* pixel clouds */
+
+.cloud {
+    position: absolute;
+    width: 110px;
+    height: 45px;
+    background: #ffffff;
+    opacity: 0.82;
+    clip-path: polygon(
+        0% 65%,
+        12% 65%,
+        12% 42%,
+        26% 42%,
+        26% 20%,
+        38% 20%,
+        38% 0%,
+        58% 0%,
+        58% 18%,
+        72% 18%,
+        72% 40%,
+        85% 40%,
+        85% 65%,
+        100% 65%,
+        100% 100%,
+        0% 100%
+    );
+    box-shadow: inset 0 -8px #c8e7ff;
+}
+
+.cloud1 {
+    top: 13%;
+    left: 8%;
+}
+
+.cloud2 {
+    top: 30%;
+    right: 12%;
+    transform: scale(0.7);
+    opacity: 0.6;
+}
+
+.cloud3 {
+    top: 65%;
+    left: 22%;
+    transform: scale(0.55);
+    opacity: 0.45;
+}
+
+/* grass */
+
+.ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 32px;
+    background: #ad7148;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        #925639 18px 23px
+    );
+    pointer-events: none;
+}
+
+.grass {
+    height: 16px;
+    width: 100%;
+    background: #73c849;
+    border-top: 5px solid #b4eb61;
+    border-bottom: 4px solid #409648;
+}
+
+/* ball canvas */
+
+#game {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: default;
+    z-index: 2;
+}
+
+#game.catchable {
+    cursor: grab;
+}
+
+#game.dragging {
+    cursor: grabbing;
+}
+
+/* connected portal */
+
+#portal {
+    position: absolute;
+    width: 5px;
+    display: none;
+    pointer-events: none;
+    z-index: 3;
+    background: #ecffff;
+    box-shadow:
+        0 0 5px #fff,
+        0 0 12px #00ffff,
+        0 0 24px #00bfff;
+}
+
+#portal.left {
+    display: block;
+    left: 0;
+    right: auto;
+}
+
+#portal.right {
+    display: block;
+    right: 0;
+    left: auto;
+}
+
+#portal::after {
+    content: "";
+    position: absolute;
+    inset: 0 -3px;
+    background: repeating-linear-gradient(
+        transparent 0 35px,
+        #ffffff 35px 45px
+    );
+    background-size: 100% 45px;
+    animation: portalFlow 1s linear infinite;
+}
+
+@keyframes portalFlow {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 0 45px;
+    }
+}
+
+/* instructions */
+
+#hint {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    color: #24466b;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(36, 70, 107, 0.15);
+    border-radius: 5px;
+    padding: 8px 14px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+/* smaller windows */
+
+@media (max-width: 700px) {
+    header {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    h1 {
+        font-size: 21px;
+    }
+
+    .info {
+        font-size: 12px;
+        gap: 12px;
+    }
+
+    .controls {
+        gap: 6px;
+    }
+
+    button {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+}
+
+@media (max-width: 540px) {
+    header {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+        gap: 7px;
+    }
+
+    h1 {
+        font-size: 19px;
+    }
+
+    .info {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        font-size: 11px;
+    }
+
+    .connection {
+        gap: 5px;
+    }
+
+    #dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .cloud {
+        width: 85px;
+        height: 35px;
+    }
+
+    #hint {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+}
+
+@media (max-width: 350px) {
+    header {
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    button {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #portal::after {
+        animation: none;
+    }
+}
