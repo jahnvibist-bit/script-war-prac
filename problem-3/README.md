@@ -9,6 +9,9 @@ The idea was to make two independent windows feel like one continuous playing ar
 The project is built entirely using Vanilla HTML, CSS and JavaScript.
 
 ## Live Demo
+For best results, keep browser zoom at 100% (Ctrl + 0)
+and place both windows side by side using Windows + Left
+and Windows + Right arrow keys.
 
 [Open PortalTab](https://jahnvibist-bit.github.io/script-war-prac/problem-3/)
 
