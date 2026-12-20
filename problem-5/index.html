@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GateCraft | Midnight Workbench</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>
+        <svg viewBox="0 0 62 44">
+            <path d="M13 4H32A18 18 0 0 1 32 40H13ZM0 14H13M0 30H13M50 22H62"/>
+        </svg>
+        GateCraft
+    </h1>
+
+    <button id="undo" title="Undo your last edit (Ctrl+Z)">↶</button>
+    <button id="redo" title="Restore an undone edit (Ctrl+Y)">↷</button>
+
+    <i></i>
+
+    <button id="play" title="Run the circuit continuously">
+        ▶ Play
+    </button>
+
+    <button id="pause" title="Freeze the current signals">
+        Ⅱ Pause
+    </button>
+
+    <button id="step" title="Pause and advance the circuit by one tick">
+        Step +1
+    </button>
+
+    <select id="speed" aria-label="Simulation speed"
+        title="Number of simulation ticks per second">
+        <option value="1">1 Hz</option>
+        <option value="2" selected>2 Hz</option>
+        <option value="5">5 Hz</option>
+        <option value="10">10 Hz</option>
+    </select>
+
+    <i></i>
+
+    <span id="ticks">Tick 000</span>
+
+    <button id="help">? Need help</button>
+</header>
+
+<aside>
+    <strong>PARTS</strong>
+
+    <div id="tools"></div>
+
+    <hr>
+
+    <select id="presets"
+        aria-label="Load a sample circuit"
+        title="Try a sample circuit or start a blank board">
+
+        <option value="">Samples</option>
+        <option>Tutorial</option>
+        <option>AND lesson</option>
+        <option>Half adder</option>
+        <option>SR latch</option>
+        <option>Clock + LED</option>
+        <option>Blank board</option>
+    </select>
+
+    <button id="importBtn" title="Open a saved GateCraft JSON file">
+        Import JSON
+    </button>
+
+    <input type="file" id="file" accept=".json" hidden>
+
+    <button id="exportBtn" title="Download this board as a JSON file">
+        Export JSON
+    </button>
+
+    <button id="del" title="Remove a selected component and its wires">
+        Delete selected
+    </button>
+</aside>
+
+<main>
+    <div class="wood">
+        <b>✚</b>
+        <div class="pencil"></div>
+        <b>✚</b>
+    </div>
+
+    <section>
+
+        <div class="mat">
+
+            <svg id="board" viewBox="0 0 1000 500"
+                aria-label="Interactive circuit workbench">
+
+                <g id="lines"></g>
+                <g id="nodes"></g>
+
+            </svg>
+
+            <article id="note" hidden>
+                <strong id="message" aria-live="polite"></strong>
+                <div id="actions"></div>
+            </article>
+
+        </div>
+
+        <footer>
+            <span>● HIGH 1</span>
+            ○ LOW 0
+
+            <output id="status">Ready</output>
+
+            <small id="saved"></small>
+        </footer>
+
+    </section>
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<dialog id="guide" aria-labelledby="heading">
+    <h2 id="heading"></h2>
+    <p id="details"></p>
+    <div id="options"></div>
+</dialog>
+
+<script src="script.js"></script>
+
+</body>
+</html>

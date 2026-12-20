@@ -1,0 +1,532 @@
+*{
+    box-sizing:border-box;
+}
+
+:root{
+    --gold:#ffca66;
+    --mint:#86ffbb;
+    --rail:clamp(165px,15vw,234px);
+}
+
+body{
+    margin:0;
+    background:#121718;
+    color:#fff1d5;
+    font:clamp(14px,1.2vw,19px) "Courier New",monospace;
+    display:grid;
+    height:100dvh;
+    grid-template:clamp(54px,8vh,76px) 1fr / var(--rail) 1fr;
+    min-width:900px;
+    min-height:570px;
+}
+
+header,aside{
+    background:linear-gradient(115deg,#1d2120,#0e1213);
+    box-shadow:0 2px 6px #000a;
+    z-index:1;
+}
+
+header,header h1,footer,.wood,button{
+    display:flex;
+    align-items:center;
+}
+
+header{
+    grid-column:1/3;
+    gap:1vw;
+    border-bottom:2px solid #373a35;
+    padding-right:1vw;
+}
+
+h1{
+    width:var(--rail);
+    margin:0;
+    font-size:1.63em;
+    justify-content:center;
+    gap:.4em;
+    letter-spacing:-1px;
+}
+
+button,select{
+    font:inherit;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(#282b29,#191c1c);
+    border:1px solid #565852;
+    border-radius:5px;
+    box-shadow:inset 0 1px #ffffff15,0 2px #080a09;
+    color:inherit;
+    padding:.46em .75em;
+    gap:.6em;
+    transition:background .15s,border-color .15s;
+}
+
+button:hover:not(:disabled),
+select:hover:not(:disabled),
+.active,
+button:focus-visible{
+    background:#332b1d;
+    color:var(--gold);
+    border-color:var(--gold);
+    box-shadow:0 0 9px #ffb63744;
+}
+
+button:active:not(:disabled){
+    transform:translateY(1px);
+}
+
+option{
+    background:#181c1b;
+}
+
+button:disabled,select:disabled{
+    opacity:.45;
+    cursor:default;
+}
+
+#help{
+    margin-left:auto;
+}
+
+#undo,#redo{
+    border:0;
+    box-shadow:none;
+    background:none;
+    font-size:1.6em;
+    padding:.15em;
+}
+
+header i{
+    height:45%;
+    border-right:1px solid #706959;
+}
+
+#ticks{
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+}
+
+/* Component panel */
+
+aside{
+    display:flex;
+    flex-direction:column;
+    gap:.9vh;
+    padding:1.6vh .8vw;
+    border-right:2px solid #090a09;
+}
+
+aside strong{
+    letter-spacing:.11em;
+    margin:0 0 1vh .5em;
+}
+
+aside button,aside select{
+    width:100%;
+    min-height:5.1vh;
+    text-align:left;
+}
+
+aside>button,aside select{
+    font-size:clamp(13px,1.05vw,17px);
+}
+
+#tools{
+    flex:1;
+    display:grid;
+    grid-template-rows:repeat(7,1fr);
+    gap:.7vh;
+}
+
+button svg,h1 svg{
+    width:2.65em;
+    height:1.75em;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:3;
+    flex:none;
+}
+
+h1 svg{
+    color:var(--gold);
+    width:1.65em;
+}
+
+hr{
+    width:100%;
+    border:0;
+    border-top:1px solid #68645b;
+    margin:.7vh 0;
+}
+
+/* Wooden desk */
+
+main{
+    min-width:0;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    padding:0 1.45vw 2vh;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 10%,
+            #ef9b413d,
+            transparent 65%
+        ),
+        repeating-linear-gradient(
+            178deg,
+            #30100035 0 2px,
+            transparent 3px 8px
+        ),
+        repeating-radial-gradient(
+            ellipse 240px 8px at 25% 20%,
+            #70341a,
+            #904223 36%,
+            #592912 65%,
+            #83391b 95%
+        );
+}
+
+.wood{
+    height:6vh;
+    justify-content:space-between;
+}
+
+.wood b{
+    background:#d69546;
+    color:#44261a;
+    border:2px solid;
+    border-radius:50%;
+    box-shadow:1px 2px 2px black;
+    font-size:.9em;
+    padding:0 3px;
+}
+
+.pencil{
+    height:1.25vh;
+    width:15vw;
+    margin:0 3vw 0 auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 85%,
+            #ddd 85% 90%,
+            #de7067 90%
+        ),
+        linear-gradient(
+            #fff79a,
+            #ffb518 55%,
+            #ad580a 60%
+        );
+
+    box-shadow:1px 4px 4px #0009;
+    position:relative;
+}
+
+.pencil::before{
+    content:"";
+    position:absolute;
+    right:100%;
+    border-block:.63vh solid transparent;
+    border-right:2vw solid #edbe91;
+}
+
+/* Circuit workspace */
+
+section{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    border:5px solid #11342e;
+
+    box-shadow:
+        0 4px 9px #170900,
+        inset 0 0 0 2px #427960;
+
+    border-radius:12px;
+    overflow:hidden;
+    background:#082f28;
+}
+
+.mat{
+    position:relative;
+    flex:1;
+
+    background:
+        radial-gradient(
+            ellipse 46% 70% at 52% 45%,
+            #ffc65188,
+            #d6913022 60%,
+            transparent
+        ),
+        #083730;
+
+    box-shadow:inset 0 0 60px #001515a6;
+}
+
+#board{
+    position:absolute;
+    width:100%;
+    height:100%;
+    touch-action:none;
+    user-select:none;
+}
+
+footer{
+    height:5vh;
+    display:flex;
+    align-items:center;
+    gap:1.1em;
+    padding:0 1em;
+    font-size:clamp(12px,1vw,16px);
+    border-top:1px solid #558471;
+}
+
+footer span{
+    color:var(--mint);
+}
+
+output{
+    flex:1;
+    text-align:center;
+    color:#ffdb99;
+}
+
+#saved{
+    white-space:nowrap;
+}
+
+/* Notebook */
+
+article{
+    position:absolute;
+    bottom:2%;
+    left:2%;
+    width:clamp(245px,30%,340px);
+    padding:.8em 1em .75em 1.65em;
+
+    background:
+        radial-gradient(
+            circle,
+            #123329 4px,
+            transparent 5px
+        ) 0 0 / 20px 23px repeat-y,
+
+        repeating-linear-gradient(
+            #ffe495 0 22px,
+            #d7bd7b 22px 23px
+        );
+
+    color:#34220b;
+    line-height:1.4;
+    box-shadow:2px 5px 8px #0006;
+    border-radius:3px 3px 16px 3px;
+    transform:rotate(-1deg);
+    font-size:clamp(14px,1.12vw,18px);
+}
+
+#actions{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:.55em;
+}
+
+article button{
+    font-size:.9em;
+    padding:2px;
+    color:#452c09;
+    text-decoration:underline;
+    background:none;
+    box-shadow:none;
+    border:0;
+}
+
+article button:hover:not(:disabled){
+    background:#e8c572;
+    color:#261805;
+    box-shadow:none;
+}
+
+#tip{
+    position:fixed;
+    z-index:5;
+    max-width:285px;
+    background:#161915;
+    color:#fff1d5;
+    border:1px solid #c5ac76;
+    padding:10px 12px;
+    border-radius:5px;
+    pointer-events:none;
+    font-size:14px;
+    line-height:1.45;
+    box-shadow:0 4px 12px #0005;
+}
+
+/* Components */
+
+.part{
+    cursor:grab;
+    filter:drop-shadow(2px 5px 3px #0007);
+}
+
+.part:active{
+    cursor:grabbing;
+}
+
+.part text{
+    font:bold 16px monospace;
+    fill:#fff1d5;
+    text-anchor:middle;
+    pointer-events:none;
+}
+
+.pin{
+    cursor:crosshair;
+    stroke:#f6d99b;
+    stroke-width:2;
+    fill:#352e27;
+}
+
+.pin.high{
+    fill:var(--mint);
+    stroke:#15372b;
+}
+
+.pin:hover,.target{
+    stroke:#ffbc35;
+    stroke-width:5;
+}
+
+/* Signal wires */
+
+.wire{
+    fill:none;
+    stroke:#b8b4ab;
+    stroke-width:6;
+    pointer-events:stroke;
+    cursor:pointer;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+    filter:drop-shadow(0 3px 2px #0009);
+}
+
+.wire.high{
+    stroke:var(--mint);
+    filter:drop-shadow(0 0 3px #46ff85);
+}
+
+.wire:hover{
+    stroke:#ff8271;
+    stroke-width:9;
+}
+
+[data-flip]{
+    cursor:pointer;
+}
+
+/* Welcome screen and manual */
+
+dialog{
+    width:min(455px,92vw);
+    max-height:84vh;
+    background:#151e1c;
+    color:#fff1d5;
+    border:1px solid #9a8156;
+    border-radius:12px;
+    padding:24px;
+    box-shadow:0 20px 80px #000b;
+    font:16px system-ui;
+    scrollbar-width:thin;
+    scrollbar-color:#9a8156 #151e1c;
+}
+
+dialog::backdrop{
+    background:#03151399;
+    backdrop-filter:blur(3px);
+}
+
+dialog h2{
+    font:700 23px monospace;
+    color:var(--gold);
+    margin:0;
+}
+
+#details{
+    white-space:pre-line;
+    line-height:1.5;
+    color:#deded3;
+}
+
+#options{
+    display:grid;
+    gap:9px;
+}
+
+#options button{
+    justify-content:center;
+    padding:11px;
+    font-size:15px;
+}
+
+#options button:first-child{
+    background:var(--gold);
+    color:#251904;
+    border-color:var(--gold);
+}
+
+#options button:first-child:hover{
+    background:#ffdd94;
+}
+
+/* Guided tutorial highlights */
+
+button.next{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+    background:#41341d;
+    color:var(--gold);
+    box-shadow:0 0 12px #ffcc5540;
+}
+
+.spot{
+    fill:#ffc85124;
+    stroke:#ffce61;
+    stroke-width:3;
+    stroke-dasharray:9 4;
+    cursor:pointer;
+}
+
+g.next{
+    filter:drop-shadow(0 0 7px gold);
+}
+
+.target{
+    filter:drop-shadow(0 0 4px #ffbd45);
+}
+
+@media(max-width:1050px){
+    header{
+        gap:6px;
+    }
+
+    button,select{
+        padding:.45em;
+    }
+
+    footer{
+        font-size:11px;
+    }
+
+    h1{
+        font-size:20px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{
+        transition:none;
+    }
+}
